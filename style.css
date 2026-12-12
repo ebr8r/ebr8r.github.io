@@ -1,0 +1,698 @@
+/* =========================================
+   1. RENK VE YAZI TİPİ DEĞİŞKENLERİ
+   ========================================= */
+:root {
+  --arkaplan: #fbf3f4;      /* açık pudra pembesi */
+  --kart-renk: #ffffff;
+  --pembe: #f4d6dc;         /* yumuşak pembe */
+  --pembe-koyu: #e9b8c4;
+  --murdum: #4a1a2c;        /* koyu mürdüm (bordo-mor) */
+  --vurgu: #c2577a;         /* gül kurusu */
+  --yazi: #3b1f2b;
+  --soluk-yazi: #8a6b76;
+  --kenarlik: #f0dde2;
+  --golge: 0 10px 30px rgba(194, 87, 122, 0.12);
+
+  --baslik-font: 'Playfair Display', Georgia, serif;
+  --el-yazisi: 'Great Vibes', cursive;
+  --metin-font: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+}
+
+/* =========================================
+   2. GENEL AYARLAR
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: var(--metin-font);
+  background-color: var(--arkaplan);
+  color: var(--yazi);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  font-family: var(--baslik-font);
+  font-weight: 700;
+}
+
+/* =========================================
+   3. ÜST MENÜ
+   ========================================= */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: rgba(251, 243, 244, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--kenarlik);
+  z-index: 100;
+}
+
+nav {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--el-yazisi);
+  font-size: 2rem;
+  color: var(--murdum);
+}
+
+.logo span {
+  color: var(--vurgu);
+}
+
+nav ul {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+}
+
+nav ul a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--soluk-yazi);
+  transition: color 0.3s;
+}
+
+nav ul a:hover {
+  color: var(--vurgu);
+}
+
+/* =========================================
+   4. BÖLÜMLER (ortak)
+   ========================================= */
+section {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 100px 24px;
+}
+
+.baslik {
+  font-size: 2.6rem;
+  color: var(--murdum);
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+/* başlığın altındaki küçük süs */
+.baslik::after {
+  content: "✦";
+  display: block;
+  font-size: 1rem;
+  color: var(--vurgu);
+  margin-top: 6px;
+}
+
+h3 {
+  font-size: 1.25rem;
+  color: var(--murdum);
+  margin-bottom: 6px;
+}
+
+.tarih {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--vurgu);
+}
+
+/* =========================================
+   5. GİRİŞ BÖLÜMÜ
+   ========================================= */
+#anasayfa {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding-top: 120px;
+}
+
+.el-yazisi {
+  font-family: var(--el-yazisi);
+  font-size: 2.6rem;
+  color: var(--vurgu);
+  line-height: 1;
+}
+
+#anasayfa h1 {
+  font-size: 4.4rem;
+  line-height: 1.1;
+  color: var(--murdum);
+  margin: 6px 0 14px;
+}
+
+#anasayfa h1 em {
+  font-weight: 500;
+  color: var(--vurgu);
+}
+
+.unvan {
+  font-family: var(--metin-font);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--soluk-yazi);
+  margin-bottom: 22px;
+}
+
+.giris-metni {
+  max-width: 520px;
+  color: var(--soluk-yazi);
+  font-size: 1.08rem;
+  margin-bottom: 34px;
+}
+
+.butonlar {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* --- Sağ taraftaki kemer fotoğraf --- */
+.giris-gorsel {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.kemer {
+  position: relative;
+  width: 340px;
+  height: 440px;
+  border-radius: 170px 170px 24px 24px; /* üstü yuvarlak, altı düz: kemer şekli */
+  border: 8px solid var(--kart-renk);
+  box-shadow: var(--golge);
+  background: linear-gradient(160deg, #fdeef2 0%, var(--pembe) 55%, var(--pembe-koyu) 100%);
+  z-index: 2;
+}
+
+/* arkadaki süs daireleri */
+.daire {
+  position: absolute;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.daire-1 {
+  width: 160px;
+  height: 160px;
+  background-color: var(--pembe);
+  top: -20px;
+  right: 10px;
+}
+
+.daire-2 {
+  width: 90px;
+  height: 90px;
+  border: 2px solid var(--vurgu);
+  bottom: 30px;
+  left: 20px;
+}
+
+/* --- Kemerin üzerine taşan zambak --- */
+.cicek {
+  position: absolute;
+  width: 430px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-46%, -44%);
+  z-index: 3;
+  /* çiçeğin altına yumuşak pembe gölge */
+  filter: drop-shadow(0 18px 22px rgba(194, 87, 122, 0.35));
+  animation: salin 6s ease-in-out infinite;
+}
+
+/* çiçek hafifçe sallanır */
+@keyframes salin {
+  0%, 100% { transform: translate(-46%, -44%) rotate(0deg); }
+  50%      { transform: translate(-46%, -46%) rotate(2deg); }
+}
+
+/* --- Parıltılar --- */
+.parilti {
+  position: absolute;
+  color: var(--vurgu);
+  z-index: 4;
+  animation: parla 2.5s ease-in-out infinite;
+}
+
+.p1 { top: 4%;  left: 18%; font-size: 1.6rem; }
+.p2 { top: 30%; right: 2%; font-size: 1rem;   animation-delay: 0.8s; }
+.p3 { bottom: 8%; left: 10%; font-size: 1.2rem; animation-delay: 1.6s; }
+
+@keyframes parla {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50%      { opacity: 1;   transform: scale(1.1); }
+}
+
+/* =========================================
+   6. KAYAN ŞERİT
+   ========================================= */
+.serit {
+  background-color: var(--murdum);
+  color: var(--pembe);
+  overflow: hidden;
+  padding: 16px 0;
+  white-space: nowrap;
+}
+
+.serit-ic {
+  display: inline-block;
+  animation: kay 25s linear infinite;
+}
+
+.serit span {
+  font-family: var(--baslik-font);
+  font-style: italic;
+  font-size: 1.3rem;
+}
+
+/* @keyframes: animasyonun başını ve sonunu tanımlar */
+@keyframes kay {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* =========================================
+   7. BUTONLAR
+   ========================================= */
+.buton {
+  display: inline-block;
+  padding: 13px 30px;
+  background-color: var(--murdum);
+  color: var(--arkaplan);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  border: 2px solid var(--murdum);
+  border-radius: 50px;
+  transition: transform 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.buton:hover {
+  transform: translateY(-3px);
+  background-color: var(--vurgu);
+  border-color: var(--vurgu);
+}
+
+.buton-cerceve {
+  background-color: transparent;
+  color: var(--murdum);
+}
+
+.buton-cerceve:hover {
+  color: var(--arkaplan);
+}
+
+/* =========================================
+   8. HAKKIMDA
+   ========================================= */
+.hakkimda-icerik > p {
+  color: var(--soluk-yazi);
+  max-width: 780px;
+  margin: 0 auto 16px;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.egitim-kutulari {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 44px;
+}
+
+.egitim {
+  background-color: var(--kart-renk);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: var(--golge);
+}
+
+.egitim p {
+  color: var(--soluk-yazi);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   9. DENEYİM (zaman çizelgesi)
+   ========================================= */
+.zaman-cizelgesi {
+  max-width: 800px;
+  margin: 0 auto;
+  border-left: 2px dashed var(--pembe-koyu);
+  padding-left: 34px;
+}
+
+.olay {
+  position: relative;
+  margin-bottom: 44px;
+}
+
+.olay::before {
+  content: "";
+  position: absolute;
+  left: -44px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--vurgu);
+  border: 4px solid var(--arkaplan);
+  box-shadow: 0 0 0 2px var(--vurgu);
+}
+
+.kurum {
+  color: var(--vurgu);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.olay p:last-child {
+  color: var(--soluk-yazi);
+}
+
+/* =========================================
+   10. PROJE KARTLARI
+   ========================================= */
+.kart-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 26px;
+}
+
+.kart {
+  background-color: var(--kart-renk);
+  border-radius: 24px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--golge);
+  border-top: 6px solid var(--pembe);
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.kart:hover {
+  transform: translateY(-8px);
+  border-top-color: var(--vurgu);
+  box-shadow: 0 18px 40px rgba(194, 87, 122, 0.22);
+}
+
+.kart p {
+  color: var(--soluk-yazi);
+  font-size: 0.95rem;
+}
+
+.rol {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--vurgu);
+  margin-bottom: 8px;
+}
+
+.kart ul {
+  list-style: none;
+  margin-top: 14px;
+}
+
+.kart li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: var(--soluk-yazi);
+}
+
+.kart li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  font-size: 0.75rem;
+  top: 3px;
+  color: var(--vurgu);
+}
+
+.kart .etiketler {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.kart-link {
+  margin-top: 18px;
+  color: var(--murdum);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.kart-link:hover {
+  color: var(--vurgu);
+}
+
+/* =========================================
+   11. ETİKETLER
+   ========================================= */
+.etiketler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.etiketler span {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 50px;
+  background-color: var(--pembe);
+  color: var(--murdum);
+}
+
+/* =========================================
+   12. YETENEKLER (koyu mürdüm şerit)
+   ========================================= */
+#yetenekler {
+  background-color: var(--murdum);
+  /* Arka plan rengini ekranın iki kenarına kadar uzatma hilesi */
+  box-shadow: 0 0 0 100vmax var(--murdum);
+  clip-path: inset(0 -100vmax);
+}
+
+#yetenekler .baslik {
+  color: var(--pembe);
+}
+
+.yetenek-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 22px;
+}
+
+.yetenek-grup {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(244, 214, 220, 0.2);
+  border-radius: 20px;
+  padding: 24px;
+}
+
+.yetenek-grup h3 {
+  color: var(--pembe);
+}
+
+.yetenek-grup .etiketler span {
+  background-color: rgba(244, 214, 220, 0.15);
+  color: var(--pembe);
+}
+
+/* =========================================
+   13. SERTİFİKALAR
+   ========================================= */
+.sertifika-listesi {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.sertifika-listesi li {
+  background-color: var(--kart-renk);
+  border-radius: 16px;
+  padding: 18px 22px;
+  box-shadow: var(--golge);
+  border-left: 4px solid var(--pembe-koyu);
+  transition: border-color 0.3s;
+}
+
+.sertifika-listesi li:hover {
+  border-left-color: var(--vurgu);
+}
+
+.sertifika-listesi strong {
+  color: var(--murdum);
+}
+
+.sertifika-listesi span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--soluk-yazi);
+}
+
+/* =========================================
+   14. İLETİŞİM VE ALT KISIM
+   ========================================= */
+#iletisim {
+  text-align: center;
+}
+
+#iletisim .baslik {
+  font-family: var(--el-yazisi);
+  font-weight: 400;
+  font-size: 4rem;
+  color: var(--vurgu);
+}
+
+#iletisim .baslik::after {
+  display: none;
+}
+
+.iletisim-metni {
+  color: var(--soluk-yazi);
+  font-size: 1.1rem;
+  margin-bottom: 28px;
+}
+
+.sosyal {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.sosyal a {
+  padding: 8px 20px;
+  border-radius: 50px;
+  background-color: var(--pembe);
+  color: var(--murdum);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.sosyal a:hover {
+  background-color: var(--vurgu);
+  color: var(--arkaplan);
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 0.85rem;
+  background-color: var(--murdum);
+  color: var(--pembe);
+}
+
+/* =========================================
+   15. TELEFON VE TABLET UYUMU
+   ========================================= */
+@media (max-width: 860px) {
+  #anasayfa {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 170px;
+  }
+
+  .giris-metni {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .butonlar {
+    justify-content: center;
+  }
+
+  .giris-gorsel {
+    order: -1; /* telefonda fotoğraf yazının üstüne geçer */
+  }
+
+  .kemer {
+    width: 230px;
+    height: 300px;
+    border-radius: 115px 115px 20px 20px;
+  }
+
+  .daire-1 {
+    width: 110px;
+    height: 110px;
+  }
+
+  .cicek {
+    width: 290px;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  nav ul {
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav ul a {
+    font-size: 0.72rem;
+  }
+
+  #anasayfa h1 {
+    font-size: 2.8rem;
+  }
+
+  .el-yazisi {
+    font-size: 2rem;
+  }
+
+  .baslik {
+    font-size: 2rem;
+  }
+
+  .egitim-kutulari,
+  .sertifika-listesi {
+    grid-template-columns: 1fr;
+  }
+
+  html {
+    scroll-padding-top: 130px;
+  }
+}
